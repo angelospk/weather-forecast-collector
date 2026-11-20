@@ -16,6 +16,9 @@ use Illuminate\Http\Client\Response;
  * No API key. The response is "columnar": one array of times plus one array
  * per variable. We ask for Unix timestamps so hourly times are unambiguous,
  * and pass the location timezone so the daily aggregates cover local days.
+ *
+ * Known limit: for zones with a 30/45-minute offset (e.g. Asia/Kolkata) the
+ * hourly series is aligned to local hours, not to UTC hours.
  */
 class OpenMeteoProvider extends HttpProvider
 {
@@ -40,6 +43,14 @@ class OpenMeteoProvider extends HttpProvider
         $hourly = $this->columns($payload, 'hourly', self::HOURLY);
         $daily = $this->columns($payload, 'daily', self::DAILY);
 
+        // Open-Meteo shifts every timestamp by one fixed offset, the one in
+        // force at request time. Adding it back gives the local date even when
+        // a DST change falls inside the forecast range.
+        $offset = $payload['utc_offset_seconds'] ?? null;
+        if (! is_int($offset)) {
+            throw ProviderException::invalidPayload($this->key, "missing 'utc_offset_seconds'");
+        }
+
         return new ProviderForecast(
             hourly: array_map(fn (int $i) => new HourlyValue(
                 validAt: CarbonImmutable::createFromTimestampUTC($hourly['time'][$i]),
@@ -47,8 +58,7 @@ class OpenMeteoProvider extends HttpProvider
                 precipitationMm: self::number($hourly['precipitation'][$i]),
             ), array_keys($hourly['time'])),
             daily: array_map(fn (int $i) => new DailyValue(
-                // Daily timestamps are local midnight; read them in the location timezone.
-                validOn: CarbonImmutable::createFromTimestamp($daily['time'][$i], $location->timezone)->toDateString(),
+                validOn: CarbonImmutable::createFromTimestampUTC($daily['time'][$i] + $offset)->toDateString(),
                 temperatureMinC: self::number($daily['temperature_2m_min'][$i]),
                 temperatureMaxC: self::number($daily['temperature_2m_max'][$i]),
                 precipitationMm: self::number($daily['precipitation_sum'][$i]),
@@ -69,13 +79,13 @@ class OpenMeteoProvider extends HttpProvider
     {
         $columns = $payload[$block] ?? null;
 
-        if (! is_array($columns) || ! is_array($columns['time'] ?? null) || $columns['time'] === []) {
+        if (! is_array($columns) || ! is_array($columns['time'] ?? null) || $columns['time'] === [] || ! array_is_list($columns['time'])) {
             throw ProviderException::invalidPayload($this->key, "missing or empty '{$block}.time'");
         }
 
         $count = count($columns['time']);
         foreach ($variables as $variable) {
-            if (! is_array($columns[$variable] ?? null) || count($columns[$variable]) !== $count) {
+            if (! is_array($columns[$variable] ?? null) || ! array_is_list($columns[$variable]) || count($columns[$variable]) !== $count) {
                 throw ProviderException::invalidPayload($this->key, "'{$block}.{$variable}' is missing or has the wrong length");
             }
         }

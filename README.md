@@ -47,8 +47,10 @@ curl http://localhost:8000/api/locations/1/forecasts/daily
 ### Useful commands
 
 ```bash
-# Add a location (validated: coordinates in range, IANA timezone)
-docker compose exec app php artisan weather:location:add "Thessaloniki" 40.6401 22.9444 Europe/Athens
+# Add a location (validated: coordinates in range, IANA timezone).
+# "--" lets negative coordinates through as arguments, not options.
+docker compose exec app php artisan weather:location:add -- "Thessaloniki" 40.6401 22.9444 Europe/Athens
+docker compose exec app php artisan weather:location:add -- "Mendoza" -32.8895 -68.8458 America/Argentina/Mendoza
 
 # Collect only some locations / providers, or fetch today's run again
 docker compose exec app php artisan weather:collect --location=1 --provider=open-meteo --force
@@ -129,11 +131,15 @@ locations ─┬─< forecast_runs ─┬─< hourly_forecasts   (valid_at UTC, 
            │   issued_on, status, attempts, error, raw_response)
 ```
 
-- **A run is the unit of collection**: one provider, one location, one UTC day
-  (`issued_on`). A unique key on `(location_id, provider, issued_on)` makes the
-  collector idempotent: running it twice in a day never creates duplicates.
-- **Forecasts are never overwritten.** Each day adds a new run. This is what
-  makes provider comparison and "how did the forecast change" queries possible.
+- **A run is the unit of collection**: one provider, one location, one local
+  day of that location (`issued_on`). A unique key on
+  `(location_id, provider, issued_on)` makes the collector idempotent: running
+  it twice in a day never creates duplicates. Because `issued_on` and the daily
+  `valid_on` are both local dates, `lead_days` is a plain date difference.
+- **Each day's forecast is kept.** A new day adds a new run; it never replaces
+  an older one. This is what makes provider comparison and "how did the
+  forecast change" queries possible. The only overwrite is explicit: `--force`
+  fetches *today's* run again and replaces its values.
   The cost is more rows (about 240 hourly rows per location per day with the
   default settings), which PostgreSQL handles easily for years at this scale.
 - **Typed columns, not a key/value table.** Each variable is a real column with a
@@ -170,6 +176,10 @@ location's local calendar day, because a farmer's "tomorrow" is a local day:
 Open-Meteo is asked for daily aggregates in the location timezone, and
 WeatherAPI already returns them per local day.
 
+Open-Meteo applies one fixed UTC offset to all timestamps in a response (the
+offset at request time). The daily dates are derived with that offset, so a
+daylight-saving change inside the 7-day range does not shift a day.
+
 **Daily values come from the provider**, not from summing the hourly data.
 Providers compute daily min/max and totals from finer data than they publish,
 so their own aggregates are the better number. The hourly data is stored too,
@@ -184,23 +194,26 @@ between "no rain" and "no data" matters.
 |---------|-----------|
 | Connection error, timeout, HTTP 429 or 5xx | Retried inside the same fetch with a growing delay (`WEATHER_HTTP_RETRIES`). |
 | Other HTTP 4xx (bad key, bad parameters) | Not retried, it would fail again. The provider's own error message is stored on the run. |
-| Malformed or incomplete response | Rejected before anything is written (missing blocks, arrays of different length, non-numeric values). |
+| Malformed or incomplete response | Rejected before anything is written (missing blocks, arrays of different length, non-numeric values, days without hours). |
+| WeatherAPI matched a place in another timezone | Rejected. Its daily values would cover a different 24-hour window than the other providers' days, so mixing them would make comparisons wrong. |
 | A fetch still fails | The run is marked `failed` with the error. The scheduler tries again the next hour, up to `WEATHER_MAX_ATTEMPTS_PER_DAY` times. |
 | One provider is down | The other providers and locations are not affected. The command exits non-zero so a cron monitor notices. |
 | Provider not configured (no key) | Skipped with a warning; the rest still runs. |
-| Crash while saving | Values of a run are replaced in one transaction, so a run never holds half a forecast. |
-| Secrets | The API key is removed from every stored or logged error message (connection errors include the request URL). The raw response, which is stored, contains no key. |
+| Error while saving | Values of a run are replaced in one transaction, so a run never holds half a forecast. The error fails only that run; the others continue. |
+| A forced refresh (`--force`) fails | The forecast that already succeeded stays available; the run keeps the error for inspection. |
+| Two collections at the same time (scheduler and a manual run) | A short lock per location and provider lets only one of them fetch; the other skips that pair. The lock expires by itself if the process dies. |
+| Secrets | The API key is removed from every stored or logged error message (connection errors include the request URL). Error messages never echo response values. The raw response, which is stored, contains no key. |
 
 ### Collection schedule
 
 The scheduler runs `weather:collect` **every hour**, but a location/provider
-pair is fetched only while it has no successful run for the current day. So:
+pair is fetched only while it has no successful run for the location's current
+local day. So:
 
 - on a normal day each provider is called **once per location**;
 - a failure at 06:00 is retried at 07:00, not tomorrow;
 - after a restart or downtime, the next hourly run catches up by itself.
 
-`withoutOverlapping()` prevents two collections running at the same time.
 
 ### Free-tier limits
 
@@ -218,16 +231,17 @@ hundreds of locations. Two limits do shape the data:
 
 ### Tests
 
-29 PHPUnit tests (`tests/`), run against PostgreSQL in Docker with
+37 PHPUnit tests (`tests/`), run against PostgreSQL in Docker with
 `docker compose run --rm test`. No test calls a real API: the HTTP client is
 faked with fixtures in `tests/Fixtures`, recorded from the real response shapes.
 
-- **Providers**: normalisation (time zones, units, nulls), request parameters,
-  retry rules (5xx and 429 retried, 4xx not), payload validation, API key
-  redaction.
-- **Collector**: storing a run, once-per-day behaviour, provider isolation,
-  retry on the next run, the daily attempt limit, `--force` without duplicates,
-  keeping old runs.
+- **Providers**: normalisation (time zones, a DST change, units, nulls),
+  request parameters, retry rules (5xx and 429 retried, 4xx not), payload
+  validation, timezone mismatch, API key redaction.
+- **Collector**: storing a run, once-per-day behaviour, local-day boundaries,
+  provider isolation, retry on the next run, the daily attempt limit,
+  `--force` (values replaced, no duplicates, failure keeps the old forecast),
+  storage errors, the per-pair lock, keeping old runs.
 - **API**: latest-run selection, `issued_on` and date filters, hourly UTC
   times, history with lead time, validation errors and 404.
 
@@ -240,10 +254,11 @@ scope at the expected size:
 
 - **No authentication on the API.** It is read-only and rate limited, but a real
   deployment would put it behind an API key or the platform's own auth.
-- **`issued_on` is the UTC day of collection.** For a location far from UTC the
-  "day" of a run differs from the local day by a few hours. With one run per day
-  this does not change the data, but it is worth knowing when reading the
-  history.
+- **Time zones with a 30 or 45-minute offset** (for example India, Nepal):
+  Open-Meteo aligns its hourly series to local hours there, so those hourly
+  values sit 30 or 45 minutes off the full UTC hour that WeatherAPI uses. The
+  fix is a second Open-Meteo request in UTC for the hourly series; I left it
+  out because the current location does not need it and it doubles the calls.
 - **No API to manage locations.** Locations are added with an artisan command.
 
 ## 4. Next steps

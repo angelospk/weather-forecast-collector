@@ -9,7 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * One fetch of one provider's forecast for one location on one UTC day.
+ * One fetch of one provider's forecast for one location on one local day
+ * of that location.
  */
 class ForecastRun extends Model
 {
@@ -58,7 +59,7 @@ class ForecastRun extends Model
         $query->where('status', self::STATUS_SUCCEEDED);
     }
 
-    public function succeeded(): bool
+    public function isSucceeded(): bool
     {
         return $this->status === self::STATUS_SUCCEEDED;
     }

@@ -104,12 +104,40 @@ class WeatherApiProviderTest extends TestCase
 
     public function test_a_payload_without_forecast_days_is_rejected(): void
     {
-        Http::fake([self::WEATHERAPI_URL => Http::response(['location' => [], 'current' => []])]);
+        Http::fake([self::WEATHERAPI_URL => Http::response(['location' => ['tz_id' => 'Europe/Athens'], 'current' => []])]);
 
         $this->expectException(ProviderException::class);
         $this->expectExceptionMessage("missing or empty 'forecast.forecastday'");
 
         $this->provider()->fetch($this->location());
+    }
+
+    public function test_a_different_timezone_at_the_matched_location_is_rejected(): void
+    {
+        $payload = $this->fixture('weatherapi-forecast');
+        $payload['location']['tz_id'] = 'Europe/Sofia';
+        Http::fake([self::WEATHERAPI_URL => Http::response($payload)]);
+
+        $this->expectException(ProviderException::class);
+        $this->expectExceptionMessage("timezone 'Europe/Sofia' differs from the location timezone 'Europe/Athens'");
+
+        $this->provider()->fetch($this->location());
+    }
+
+    public function test_a_day_without_hours_or_with_a_bad_date_is_rejected(): void
+    {
+        foreach (['hour' => [], 'date' => '20-11-2026'] as $field => $value) {
+            $payload = $this->fixture('weatherapi-forecast');
+            $payload['forecast']['forecastday'][1][$field] = $value;
+            Http::fake([self::WEATHERAPI_URL => Http::response($payload)]);
+
+            try {
+                $this->provider()->fetch($this->location());
+                $this->fail("Expected a ProviderException for {$field}");
+            } catch (ProviderException $e) {
+                $this->assertStringContainsString('invalid payload', $e->getMessage());
+            }
+        }
     }
 
     public function test_a_provider_without_a_key_is_not_active(): void

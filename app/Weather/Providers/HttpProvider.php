@@ -111,7 +111,8 @@ abstract class HttpProvider implements WeatherProvider
         }
 
         if (! is_numeric($value)) {
-            throw new ProviderException('non-numeric value: '.json_encode($value));
+            // The value itself is not echoed: errors are stored and served by the API.
+            throw new ProviderException('invalid payload: non-numeric '.get_debug_type($value).' where a number was expected');
         }
 
         return (float) $value;

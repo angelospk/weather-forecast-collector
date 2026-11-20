@@ -72,10 +72,15 @@ services:
     image: weather-forecast-collector-dev
     profiles: ["test"]
     restart: "no"
+    # Never read the real .env: tests must not touch the live database.
+    env_file: []
     environment:
       <<: *db-env
+      APP_ENV: testing
       DB_HOST: test-db
       DB_DATABASE: weather_test
+      DB_USERNAME: weather
+      DB_PASSWORD: weather
       LOG_CHANNEL: "null"
     command: ["php", "vendor/bin/phpunit"]
     depends_on:
@@ -87,8 +92,8 @@ services:
     profiles: ["test"]
     environment:
       POSTGRES_DB: weather_test
-      POSTGRES_USER: ${DB_USERNAME:-weather}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-weather}
+      POSTGRES_USER: weather
+      POSTGRES_PASSWORD: weather
     tmpfs:
       - /var/lib/postgresql/data
     healthcheck:

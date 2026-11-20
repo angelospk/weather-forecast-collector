@@ -126,6 +126,38 @@ class OpenMeteoProviderTest extends TestCase
         $this->provider()->fetch($this->location());
     }
 
+    public function test_daily_dates_use_the_response_offset_across_a_dst_change(): void
+    {
+        // Open-Meteo applies one fixed offset (the current one, here summer time
+        // +03:00) to the whole response. 26 October is after the change to
+        // +02:00, so reading its timestamp with the IANA zone would give 25 October.
+        $payload = $this->fixture('open-meteo-forecast');
+        $payload['utc_offset_seconds'] = 10800;
+        $payload['daily']['time'] = [
+            strtotime('2026-10-25 00:00:00 UTC') - 10800,
+            strtotime('2026-10-26 00:00:00 UTC') - 10800,
+        ];
+        Http::fake([self::OPEN_METEO_URL => Http::response($payload)]);
+
+        $forecast = $this->provider()->fetch($this->location());
+
+        $this->assertSame(['2026-10-25', '2026-10-26'], array_map(fn ($d) => $d->validOn, $forecast->daily));
+    }
+
+    public function test_a_non_numeric_value_is_rejected_without_echoing_it(): void
+    {
+        $payload = $this->fixture('open-meteo-forecast');
+        $payload['hourly']['temperature_2m'][3] = 'secret-looking-text';
+        Http::fake([self::OPEN_METEO_URL => Http::response($payload)]);
+
+        try {
+            $this->provider()->fetch($this->location());
+            $this->fail('Expected a ProviderException');
+        } catch (ProviderException $e) {
+            $this->assertStringNotContainsString('secret-looking-text', $e->getMessage());
+        }
+    }
+
     public function test_a_payload_without_daily_data_is_rejected(): void
     {
         $payload = $this->fixture('open-meteo-forecast');

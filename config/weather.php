@@ -61,7 +61,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | The scheduler runs the collector every hour. A location/provider pair is
-    | fetched only while it has no successful run for the current UTC day, so
+    | fetched only while it has no successful run for its current local day, so
     | a provider is called once per day and a failed fetch is retried in the
     | next hour, up to max_attempts_per_day times.
     |

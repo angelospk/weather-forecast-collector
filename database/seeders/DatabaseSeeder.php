@@ -16,7 +16,8 @@ class DatabaseSeeder extends Seeder
         $default = config('weather.default_location');
 
         Location::firstOrCreate(
-            ['latitude' => $default['latitude'], 'longitude' => $default['longitude']],
+            // Rounded like the decimal(8,5) columns, so a restart finds the same row.
+            ['latitude' => round($default['latitude'], 5), 'longitude' => round($default['longitude'], 5)],
             ['name' => $default['name'], 'timezone' => $default['timezone']],
         );
     }

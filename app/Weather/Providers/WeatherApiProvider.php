@@ -29,6 +29,16 @@ class WeatherApiProvider extends HttpProvider
             'alerts' => 'no',
         ]);
 
+        // WeatherAPI reports daily values for the local day of the place it
+        // matched. Mixing them with another timezone's days would compare
+        // different 24-hour windows, so a mismatch is an error, not a warning.
+        $timezone = $payload['location']['tz_id'] ?? null;
+        if ($timezone !== $location->timezone) {
+            throw ProviderException::invalidPayload($this->key, sprintf(
+                "timezone '%s' differs from the location timezone '%s'", $timezone ?? 'none', $location->timezone,
+            ));
+        }
+
         $days = $payload['forecast']['forecastday'] ?? null;
         if (! is_array($days) || $days === []) {
             throw ProviderException::invalidPayload($this->key, "missing or empty 'forecast.forecastday'");
@@ -38,8 +48,9 @@ class WeatherApiProvider extends HttpProvider
         $daily = [];
 
         foreach ($days as $day) {
-            if (! is_string($day['date'] ?? null) || ! is_array($day['day'] ?? null) || ! is_array($day['hour'] ?? null)) {
-                throw ProviderException::invalidPayload($this->key, 'a forecast day lacks date, day or hour');
+            if (! is_string($day['date'] ?? null) || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $day['date'])
+                || ! is_array($day['day'] ?? null) || ! is_array($day['hour'] ?? null) || $day['hour'] === []) {
+                throw ProviderException::invalidPayload($this->key, 'a forecast day lacks a Y-m-d date, a day summary or hours');
             }
 
             $daily[] = new DailyValue(

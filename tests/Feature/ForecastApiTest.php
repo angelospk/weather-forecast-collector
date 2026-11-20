@@ -127,6 +127,8 @@ class ForecastApiTest extends TestCase
         $this->getJson("/api/locations/{$this->location->id}/forecasts/daily/21-11-2026/history")
             ->assertUnprocessable()->assertJsonValidationErrors('date');
         $this->getJson('/api/locations/999/forecasts/daily')->assertNotFound();
+        $this->getJson('/api/locations/abc/forecasts/daily')->assertNotFound();
+        $this->getJson('/api/locations/99999999999999999999/runs')->assertNotFound();
     }
 
     public function test_locations_are_listed(): void

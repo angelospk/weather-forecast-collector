@@ -8,6 +8,7 @@ use App\Models\HourlyForecast;
 use App\Models\Location;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Tests\Concerns\FakesProviders;
 use Tests\TestCase;
@@ -111,7 +112,14 @@ class CollectForecastsTest extends TestCase
 
     public function test_force_replaces_the_days_values_without_duplicates(): void
     {
-        $this->fakeBothProvidersOk();
+        $updated = $this->fixture('open-meteo-forecast');
+        $updated['daily']['temperature_2m_max'][0] = 30.5;
+        Http::fake([
+            self::OPEN_METEO_URL => Http::sequence()
+                ->push($this->fixture('open-meteo-forecast'))
+                ->push($updated),
+            self::WEATHERAPI_URL => Http::response($this->fixture('weatherapi-forecast')),
+        ]);
 
         $this->artisan('weather:collect')->assertSuccessful();
         $this->artisan('weather:collect', ['--force' => true])->assertSuccessful();
@@ -120,6 +128,64 @@ class CollectForecastsTest extends TestCase
         $this->assertSame(2, ForecastRun::count());
         $this->assertSame(96, HourlyForecast::count());
         $this->assertSame(4, DailyForecast::count());
+        $this->assertSame(30.5, DailyForecast::where('valid_on', '2026-11-20')
+            ->whereRelation('forecastRun', 'provider', 'open-meteo')->sole()->temperature_max_c);
+    }
+
+    public function test_a_failed_forced_refetch_keeps_the_successful_forecast(): void
+    {
+        Http::fake([self::OPEN_METEO_URL => Http::sequence()
+            ->push($this->fixture('open-meteo-forecast'))
+            ->push('down', 503)->push('down', 503)->push('down', 503),
+        ]);
+
+        $this->artisan('weather:collect', ['--provider' => ['open-meteo']])->assertSuccessful();
+        $this->artisan('weather:collect', ['--provider' => ['open-meteo'], '--force' => true])->assertFailed();
+
+        $run = ForecastRun::sole();
+        $this->assertSame(ForecastRun::STATUS_SUCCEEDED, $run->status);
+        $this->assertStringContainsString('HTTP 503', $run->error);
+        $this->assertSame(48, $run->hourlyForecasts()->count());
+    }
+
+    public function test_a_payload_that_cannot_be_stored_fails_only_its_own_run(): void
+    {
+        $duplicateHours = $this->fixture('open-meteo-forecast');
+        $duplicateHours['hourly']['time'][1] = $duplicateHours['hourly']['time'][0];
+        Http::fake([
+            self::OPEN_METEO_URL => Http::response($duplicateHours),
+            self::WEATHERAPI_URL => Http::response($this->fixture('weatherapi-forecast')),
+        ]);
+
+        $this->artisan('weather:collect')->assertFailed();
+
+        $failed = ForecastRun::where('provider', 'open-meteo')->sole();
+        $this->assertSame(ForecastRun::STATUS_FAILED, $failed->status);
+        $this->assertSame(0, $failed->hourlyForecasts()->count());
+        $this->assertSame(ForecastRun::STATUS_SUCCEEDED, ForecastRun::where('provider', 'weatherapi')->sole()->status);
+    }
+
+    public function test_the_day_of_a_run_is_the_local_day_of_the_location(): void
+    {
+        // 23:30 UTC on the 20th is 01:30 on the 21st in Athens.
+        CarbonImmutable::setTestNow('2026-11-20 23:30:00 UTC');
+        $this->fakeBothProvidersOk();
+
+        $this->artisan('weather:collect')->assertSuccessful();
+
+        $this->assertSame(['2026-11-21'], ForecastRun::get()->map(fn ($r) => $r->issued_on->toDateString())->unique()->values()->all());
+    }
+
+    public function test_a_pair_that_is_being_collected_elsewhere_is_skipped(): void
+    {
+        $this->fakeBothProvidersOk();
+        $lock = Cache::lock("weather:collect:{$this->location->id}:open-meteo", 60);
+        $lock->get();
+
+        $this->artisan('weather:collect')->assertSuccessful();
+
+        $lock->release();
+        $this->assertSame(['weatherapi'], ForecastRun::pluck('provider')->all());
     }
 
     public function test_a_new_day_keeps_the_previous_forecast(): void

@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Models\Location;
 use App\Weather\ForecastCollector;
 use App\Weather\Providers\ProviderRegistry;
-use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
@@ -41,20 +40,18 @@ class CollectForecasts extends Command
             return self::FAILURE;
         }
 
-        $now = CarbonImmutable::now();
         $rows = [];
         $failed = false;
 
         foreach ($locations as $location) {
             foreach ($providers as $provider) {
                 // One provider failing must never stop the others.
-                ['outcome' => $outcome, 'run' => $run] = $collector->collect($location, $provider, $now, (bool) $this->option('force'));
+                ['outcome' => $outcome, 'run' => $run] = $collector->collect($location, $provider, (bool) $this->option('force'));
                 $failed = $failed || $outcome === ForecastCollector::OUTCOME_FAILED;
 
-                $rows[] = [
-                    $location->name, $provider->key(), $run->issued_on->toDateString(),
-                    $outcome, $run->attempts, $run->error ?? '',
-                ];
+                $rows[] = $run === null
+                    ? [$location->name, $provider->key(), '', $outcome, '', 'already being collected']
+                    : [$location->name, $provider->key(), $run->issued_on->toDateString(), $outcome, $run->attempts, $run->error ?? ''];
             }
         }
 

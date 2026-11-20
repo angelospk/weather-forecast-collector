@@ -7,3 +7,4 @@ storage/framework/views/*
 storage/framework/sessions/*
 database/database.sqlite
 .phpunit.cache
+bootstrap/cache/*.php
