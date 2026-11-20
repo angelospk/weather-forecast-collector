@@ -1,0 +1,840 @@
+{
+  "location": {
+    "name": "Larisa",
+    "region": "Thessaly",
+    "country": "Greece",
+    "lat": 39.64,
+    "lon": 22.42,
+    "tz_id": "Europe/Athens",
+    "localtime_epoch": 1795158000,
+    "localtime": "2026-11-20 9:00"
+  },
+  "current": {
+    "last_updated_epoch": 1795158000,
+    "last_updated": "2026-11-20 09:00",
+    "temp_c": 12.0,
+    "precip_mm": 0.0
+  },
+  "forecast": {
+    "forecastday": [
+      {
+        "date": "2026-11-20",
+        "date_epoch": 1795132800,
+        "day": {
+          "maxtemp_c": 22.1,
+          "maxtemp_f": 0.0,
+          "mintemp_c": 9.8,
+          "mintemp_f": 0.0,
+          "avgtemp_c": 14.0,
+          "totalprecip_mm": 0.4,
+          "totalprecip_in": 0.0,
+          "daily_chance_of_rain": 0,
+          "condition": {
+            "text": "Sunny",
+            "icon": "",
+            "code": 1000
+          }
+        },
+        "astro": {
+          "sunrise": "07:05 AM",
+          "sunset": "05:12 PM"
+        },
+        "hour": [
+          {
+            "time_epoch": 1795125600,
+            "time": "2026-11-20 00:00",
+            "temp_c": 9.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795129200,
+            "time": "2026-11-20 01:00",
+            "temp_c": 10.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795132800,
+            "time": "2026-11-20 02:00",
+            "temp_c": 10.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795136400,
+            "time": "2026-11-20 03:00",
+            "temp_c": 11.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795140000,
+            "time": "2026-11-20 04:00",
+            "temp_c": 11.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795143600,
+            "time": "2026-11-20 05:00",
+            "temp_c": 12.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795147200,
+            "time": "2026-11-20 06:00",
+            "temp_c": 12.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.4,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795150800,
+            "time": "2026-11-20 07:00",
+            "temp_c": 13.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795154400,
+            "time": "2026-11-20 08:00",
+            "temp_c": 13.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795158000,
+            "time": "2026-11-20 09:00",
+            "temp_c": 14.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795161600,
+            "time": "2026-11-20 10:00",
+            "temp_c": 14.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795165200,
+            "time": "2026-11-20 11:00",
+            "temp_c": 15.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795168800,
+            "time": "2026-11-20 12:00",
+            "temp_c": 15.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795172400,
+            "time": "2026-11-20 13:00",
+            "temp_c": 16.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795176000,
+            "time": "2026-11-20 14:00",
+            "temp_c": 16.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795179600,
+            "time": "2026-11-20 15:00",
+            "temp_c": 17.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795183200,
+            "time": "2026-11-20 16:00",
+            "temp_c": 17.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795186800,
+            "time": "2026-11-20 17:00",
+            "temp_c": 18.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795190400,
+            "time": "2026-11-20 18:00",
+            "temp_c": 18.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795194000,
+            "time": "2026-11-20 19:00",
+            "temp_c": 19.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795197600,
+            "time": "2026-11-20 20:00",
+            "temp_c": 19.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795201200,
+            "time": "2026-11-20 21:00",
+            "temp_c": 20.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795204800,
+            "time": "2026-11-20 22:00",
+            "temp_c": 20.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795208400,
+            "time": "2026-11-20 23:00",
+            "temp_c": 21.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          }
+        ]
+      },
+      {
+        "date": "2026-11-21",
+        "date_epoch": 1795219200,
+        "day": {
+          "maxtemp_c": 18.9,
+          "maxtemp_f": 0.0,
+          "mintemp_c": 7.2,
+          "mintemp_f": 0.0,
+          "avgtemp_c": 14.0,
+          "totalprecip_mm": 0.0,
+          "totalprecip_in": 0.0,
+          "daily_chance_of_rain": 0,
+          "condition": {
+            "text": "Sunny",
+            "icon": "",
+            "code": 1000
+          }
+        },
+        "astro": {
+          "sunrise": "07:05 AM",
+          "sunset": "05:12 PM"
+        },
+        "hour": [
+          {
+            "time_epoch": 1795212000,
+            "time": "2026-11-21 00:00",
+            "temp_c": 9.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795215600,
+            "time": "2026-11-21 01:00",
+            "temp_c": 10.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795219200,
+            "time": "2026-11-21 02:00",
+            "temp_c": 10.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795222800,
+            "time": "2026-11-21 03:00",
+            "temp_c": 11.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795226400,
+            "time": "2026-11-21 04:00",
+            "temp_c": 11.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795230000,
+            "time": "2026-11-21 05:00",
+            "temp_c": 12.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795233600,
+            "time": "2026-11-21 06:00",
+            "temp_c": 12.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795237200,
+            "time": "2026-11-21 07:00",
+            "temp_c": 13.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795240800,
+            "time": "2026-11-21 08:00",
+            "temp_c": 13.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795244400,
+            "time": "2026-11-21 09:00",
+            "temp_c": 14.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795248000,
+            "time": "2026-11-21 10:00",
+            "temp_c": 14.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795251600,
+            "time": "2026-11-21 11:00",
+            "temp_c": 15.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795255200,
+            "time": "2026-11-21 12:00",
+            "temp_c": 15.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795258800,
+            "time": "2026-11-21 13:00",
+            "temp_c": 16.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795262400,
+            "time": "2026-11-21 14:00",
+            "temp_c": 16.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795266000,
+            "time": "2026-11-21 15:00",
+            "temp_c": 17.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795269600,
+            "time": "2026-11-21 16:00",
+            "temp_c": 17.5,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795273200,
+            "time": "2026-11-21 17:00",
+            "temp_c": 18.0,
+            "temp_f": 0.0,
+            "is_day": 1,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795276800,
+            "time": "2026-11-21 18:00",
+            "temp_c": 18.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795280400,
+            "time": "2026-11-21 19:00",
+            "temp_c": 19.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795284000,
+            "time": "2026-11-21 20:00",
+            "temp_c": 19.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795287600,
+            "time": "2026-11-21 21:00",
+            "temp_c": 20.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795291200,
+            "time": "2026-11-21 22:00",
+            "temp_c": 20.5,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          },
+          {
+            "time_epoch": 1795294800,
+            "time": "2026-11-21 23:00",
+            "temp_c": 21.0,
+            "temp_f": 0.0,
+            "is_day": 0,
+            "condition": {
+              "text": "Clear",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png",
+              "code": 1000
+            },
+            "precip_mm": 0.0,
+            "precip_in": 0.0,
+            "humidity": 70,
+            "chance_of_rain": 0
+          }
+        ]
+      }
+    ]
+  }
+}

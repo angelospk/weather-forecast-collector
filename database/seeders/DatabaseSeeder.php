@@ -2,24 +2,22 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Location;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Creates the default location from config/weather.php. Safe to run on
+     * every start: it never creates a second copy.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $default = config('weather.default_location');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        Location::firstOrCreate(
+            ['latitude' => $default['latitude'], 'longitude' => $default['longitude']],
+            ['name' => $default['name'], 'timezone' => $default['timezone']],
+        );
     }
 }
