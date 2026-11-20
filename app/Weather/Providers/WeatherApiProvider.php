@@ -8,6 +8,7 @@ use App\Weather\Data\HourlyValue;
 use App\Weather\Data\ProviderForecast;
 use App\Weather\Exceptions\ProviderException;
 use Carbon\CarbonImmutable;
+use DateTimeZone;
 use Illuminate\Http\Client\Response;
 
 /**
@@ -34,8 +35,10 @@ class WeatherApiProvider extends HttpProvider
         // different 24-hour windows, so a mismatch is an error, not a warning.
         $timezone = $payload['location']['tz_id'] ?? null;
         if ($timezone !== $location->timezone) {
+            // Only a known zone name is echoed into the stored error.
+            $shown = in_array($timezone, DateTimeZone::listIdentifiers(), true) ? $timezone : 'unknown';
             throw ProviderException::invalidPayload($this->key, sprintf(
-                "timezone '%s' differs from the location timezone '%s'", $timezone ?? 'none', $location->timezone,
+                "timezone '%s' differs from the location timezone '%s'", $shown, $location->timezone,
             ));
         }
 

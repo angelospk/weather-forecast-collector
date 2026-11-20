@@ -9,6 +9,7 @@ use App\Weather\Providers\WeatherApiProvider;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\FakesProviders;
 use Tests\TestCase;
 
@@ -124,20 +125,25 @@ class WeatherApiProviderTest extends TestCase
         $this->provider()->fetch($this->location());
     }
 
-    public function test_a_day_without_hours_or_with_a_bad_date_is_rejected(): void
+    public static function brokenDays(): array
     {
-        foreach (['hour' => [], 'date' => '20-11-2026'] as $field => $value) {
-            $payload = $this->fixture('weatherapi-forecast');
-            $payload['forecast']['forecastday'][1][$field] = $value;
-            Http::fake([self::WEATHERAPI_URL => Http::response($payload)]);
+        return [
+            'day without hours' => ['hour', []],
+            'date not in Y-m-d' => ['date', '20-11-2026'],
+        ];
+    }
 
-            try {
-                $this->provider()->fetch($this->location());
-                $this->fail("Expected a ProviderException for {$field}");
-            } catch (ProviderException $e) {
-                $this->assertStringContainsString('invalid payload', $e->getMessage());
-            }
-        }
+    #[DataProvider('brokenDays')]
+    public function test_a_broken_forecast_day_is_rejected(string $field, mixed $value): void
+    {
+        $payload = $this->fixture('weatherapi-forecast');
+        $payload['forecast']['forecastday'][1][$field] = $value;
+        Http::fake([self::WEATHERAPI_URL => Http::response($payload)]);
+
+        $this->expectException(ProviderException::class);
+        $this->expectExceptionMessage('a forecast day lacks a Y-m-d date, a day summary or hours');
+
+        $this->provider()->fetch($this->location());
     }
 
     public function test_a_provider_without_a_key_is_not_active(): void

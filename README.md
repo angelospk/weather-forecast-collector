@@ -5,8 +5,9 @@ day from [Open-Meteo](https://open-meteo.com/) and [WeatherAPI](https://www.weat
 stores hourly and daily temperature and precipitation in PostgreSQL, and serves
 the collected data through a small read-only JSON API.
 
-Every day's forecast is kept as its own record ("run"). Nothing is overwritten,
-so the data answers two questions a farmer planning work actually has:
+Every day's forecast is kept as its own record ("run"); a new day never
+replaces an older one. So the data answers two questions a farmer planning
+work actually has:
 
 - *Do the providers agree about tomorrow?*
 - *How did the forecast for Saturday change during the week?*
