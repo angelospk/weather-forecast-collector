@@ -1,5 +1,7 @@
 # Weather Forecast Collector
 
+<a href="https://deepwiki.com/angelospk/weather-forecast-collector"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
+
 A PHP backend that collects the weather forecast for a set of locations once per
 day from [Open-Meteo](https://open-meteo.com/) and [WeatherAPI](https://www.weatherapi.com/),
 stores hourly and daily temperature and precipitation in PostgreSQL, and serves
