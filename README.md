@@ -24,7 +24,7 @@ planning work has:
 ### Install and run
 
 ```bash
-git clone <this repository> weather-forecast-collector
+git clone https://github.com/angelospk/weather-forecast-collector.git
 cd weather-forecast-collector
 cp .env.example .env            # then set WEATHERAPI_KEY in .env
 docker compose up -d --build
@@ -242,10 +242,9 @@ faked with fixtures in `tests/Fixtures` that follow the real response shapes.
 - API: latest-run selection, `issued_on` and date filters, hourly UTC times,
   history with lead time, validation errors and 404.
 
-## 3. Incomplete requirements
+## 3. Known limitations
 
-As far as I can tell, every requirement in the brief is covered. I left these
-out to keep the scope at the expected size:
+Intentional scope boundaries:
 
 - The API has no authentication. It is read-only and rate limited, but a real
   deployment would put it behind an API key or the platform's own auth.
